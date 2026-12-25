@@ -1,0 +1,25 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.dashboard-layout {
+  display: flex;
+  flex: 1;
+  gap: 20px;
+  min-width: 0;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 20px;
+}
+
+/* Tablet and mobile */
+@media screen and (max-width: 768px) {
+  .dashboard-layout {
+      flex-direction: column;
+  }
+}
