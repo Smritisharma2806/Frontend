@@ -1,11 +1,14 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { loginUser } from "../../api/authService";
+import { useAuth } from "../../context/AuthContext";
 import "./Login.css";
-
+import { Link } from "react-router-dom";
 
 function Login() {
 
+
+    const { login } = useAuth();
     const navigate = useNavigate();
 
     const [email, setEmail] = useState("");
@@ -24,10 +27,10 @@ function Login() {
                 email: email,
                 password: password,
             });
-
-           console.log("Login successful:", result);
-
-           navigate("/dashboard");
+            
+            login();
+            
+            navigate("/dashboard");
  
         } catch (error) {
             setError(
@@ -70,7 +73,13 @@ function Login() {
                 <button type="submit" disabled={loading}>
                     {loading ? "Logging in..." : "Login"}
                 </button>
+
             </form>
+
+            <p className="register-link">
+            Don't have an account?{" "}
+            <Link to="/register">Register</Link>
+            </p>
         </div>
     );
 }

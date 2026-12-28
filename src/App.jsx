@@ -5,10 +5,12 @@ import AppLayout from "./components/AppLayout";
 
 import Dashboard from "./pages/dashboard";
 import Clients from "./pages/clients";
-import Organizations from "./pages/organization";
+import Organizations from "./pages/Organizations";
 import Contacts from "./pages/contacts";
 import Projects from "./pages/projects";
 import Login from "./pages/auth/Login";
+import Register from "./pages/Register";
+
 
 import "./App.css";
 
@@ -17,6 +19,7 @@ function App() {
         <Routes>
             {/* Public route */}
             <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
 
             {/* Protected routes with common layout */}
             <Route
@@ -27,7 +30,7 @@ function App() {
                 }
             >
                 <Route path="/dashboard" element={<Dashboard />} />
-                <Route path="/organizations" element={<Organizations />} />
+                <Route path="organizations" element={<Organizations />} />
                 <Route path="/clients" element={<Clients />} />
                 <Route path="/contacts" element={<Contacts />} />
                 <Route path="/projects" element={<Projects />} />

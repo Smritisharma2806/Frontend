@@ -17,10 +17,11 @@ export const loginUser = async (credentials) => {
 };
 
 export const logoutUser = async () => {
-    const response = await api.post("/logout");
-
-    localStorage.removeItem("token");
-
-    return response.data;
+    try {
+        const response = await api.post("/logout");
+        return response.data;
+    } finally {
+        localStorage.removeItem("token");
+    }
 };
 

@@ -1,0 +1,222 @@
+/* Main page */
+
+.organizations-page {
+    padding: 28px 32px;
+    min-height: 100%;
+    background: #f5f6fc;
+    color: #263445;
+}
+
+/* Header */
+
+.organizations-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e5e8f0;
+}
+
+.organizations-header h1 {
+    font-size: 25px;
+    font-weight: 650;
+    margin: 0 0 6px;
+}
+
+.organizations-header p {
+    color: #8993a4;
+    font-size: 13px;
+    margin: 0;
+}
+
+.organizations-count {
+    color: #1599a9;
+    background: #e4f7f6;
+    padding: 9px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Toolbar */
+
+.organizations-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: #ffffff;
+    padding: 16px;
+    border: 1px solid #e9ebf2;
+    border-radius: 13px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(30, 45, 70, 0.03);
+}
+
+.organizations-search-form {
+    display: flex;
+    align-items: center;
+    width: 400px;
+    max-width: 100%;
+    border: 1px solid #e0e4eb;
+    border-radius: 9px;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.organizations-search-form .search-icon {
+    padding-left: 13px;
+    color: #929bab;
+    font-size: 22px;
+}
+
+.organizations-search-form input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 12px;
+    font-size: 14px;
+    color: #344054;
+}
+
+.organizations-refresh-button {
+    padding: 11px 17px;
+    border: 1px solid #e0e5ec;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1595a5;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.organizations-refresh-button:hover {
+    background: #eaf8f8;
+}
+
+/* Table */
+
+.organizations-table-container {
+    background: #ffffff;
+    border: 1px solid #e8eaf1;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(30, 45, 70, 0.03);
+}
+
+.organizations-table-container .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.organizations-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.organizations-table thead {
+    background: #fafbfe;
+}
+
+.organizations-table th {
+    padding: 19px 17px;
+    color: #8993a5;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    white-space: nowrap;
+    border-bottom: 1px solid #e9ebf1;
+}
+
+.organizations-table td {
+    padding: 19px 17px;
+    font-size: 13px;
+    color: #596579;
+    border-bottom: 1px solid #f0f1f5;
+    white-space: nowrap;
+}
+
+.organizations-table tbody tr:hover {
+    background: #f8fbfd;
+}
+
+.organizations-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.organizations-table .organization-name {
+    color: #263445;
+    font-weight: 600;
+}
+
+/* Status */
+
+.organization-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.organization-status.active {
+    background: #e4f7ed;
+    color: #16965c;
+}
+
+.organization-status.inactive {
+    background: #fff0ef;
+    color: #d94b4b;
+}
+
+/* Messages */
+
+.organizations-message {
+    text-align: center;
+    padding: 40px;
+    color: #8993a4;
+    font-size: 14px;
+}
+
+.organizations-error {
+    text-align: center;
+    padding: 25px;
+    color: #d64545;
+}
+
+/* Footer */
+
+.organizations-footer {
+    padding: 18px 5px;
+    color: #7d8798;
+    font-size: 13px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .organizations-page {
+        padding: 18px 12px;
+    }
+
+    .organizations-header {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .organizations-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .organizations-search-form {
+        width: 100%;
+    }
+
+    .organizations-refresh-button {
+        align-self: flex-start;
+    }
+}

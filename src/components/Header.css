@@ -1,3 +1,4 @@
+
 .header {
     width: 100%;
     height: 70px;
@@ -5,21 +6,38 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 25px;
+    padding: 0 20px;
     border-bottom: 1px solid #e5e7eb;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 10;
 }
 
 .header h2 {
-    font-size: 35px;
+    font-size: 25px;
     color: #1e293b;
+    margin: 0;
 }
 
 .header-right {
     display: flex;
     align-items: center;
-    gap: 25px;
+    gap: 20px;
+    flex-shrink: 0;
 }
 
+.header-right button {
+    background-color: #dc2626;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-block;
+    visibility: visible;
+}
 .organization-name {
     color: #475569;
     font-size: 14px;
@@ -29,6 +47,8 @@
     display: flex;
     align-items: center;
     gap: 10px;
+    color: #334155;
+    font-size: 14px;
 }
 
 .user-avatar {
@@ -41,4 +61,48 @@
     align-items: center;
     justify-content: center;
     font-weight: bold;
+}
+
+
+
+.header-right button:hover {
+    background-color: #b91c1c;
+}
+
+@media (max-width: 600px) {
+    .header {
+        padding: 0 12px;
+    }
+
+    .header h2 {
+        font-size: 18px;
+    }
+
+    .header-right {
+        gap: 10px;
+    }
+
+    .organization-name {
+        display: none;
+    }
+}
+.header {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    overflow: visible;
+}
+
+.header-right {
+    position: relative;
+    z-index: 100;
+}
+
+.header-right button {
+    min-width: 80px;
+    height: 38px;
+    opacity: 1;
+    visibility: visible;
+    position: relative;
+    z-index: 101;
 }

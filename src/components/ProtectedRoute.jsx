@@ -1,11 +1,12 @@
 
 import { Navigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 function ProtectedRoute({ children }) {
 
-    const token = localStorage.getItem("token");
+    const { isAuthenticated } = useAuth();
 
-    if (!token) {
+    if (!isAuthenticated) {
         return <Navigate to="/login" replace />;
     }
 
@@ -13,3 +14,4 @@ function ProtectedRoute({ children }) {
 }
 
 export default ProtectedRoute;
+
