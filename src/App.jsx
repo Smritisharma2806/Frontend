@@ -1,7 +1,8 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 
-import Sidebar from "./components/Sidebar";
-import Header from "./components/header";
+import ProtectedRoute from "./components/ProtectedRoute";
+import AppLayout from "./components/AppLayout";
+
 import Dashboard from "./pages/dashboard";
 import Clients from "./pages/clients";
 import Organizations from "./pages/organization";
@@ -9,44 +10,32 @@ import Contacts from "./pages/contacts";
 import Projects from "./pages/projects";
 import Login from "./pages/auth/Login";
 
-
 import "./App.css";
 
 function App() {
     return (
-        <div className="app">
+        <Routes>
+            {/* Public route */}
+            <Route path="/login" element={<Login />} />
 
-            <Header />
+            {/* Protected routes with common layout */}
+            <Route
+                element={
+                    <ProtectedRoute>
+                        <AppLayout />
+                    </ProtectedRoute>
+                }
+            >
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/organizations" element={<Organizations />} />
+                <Route path="/clients" element={<Clients />} />
+                <Route path="/contacts" element={<Contacts />} />
+                <Route path="/projects" element={<Projects />} />
+            </Route>
 
-            <div className="dashboard-layout">
-
-                <Sidebar />
-
-                <main className="main-content">
-
-                    <Routes>
-
-                        
-                        <Route path="/" element={<Navigate to="/dashboard" />} />
-
-                        <Route path="/login" element={<Login />} />
-                        
-                        <Route path="/dashboard" element={<Dashboard />} />
-
-                        <Route path="/organizations" element={<Organizations />} />
-
-                        <Route path="/clients" element={<Clients />} />
-
-                        <Route path="/contacts" element={<Contacts />} />
-
-                        <Route path="/projects" element={<Projects />} />
-                    </Routes>
-
-                </main>
-
-            </div>
-
-        </div>
+            {/* Default route */}
+            <Route path="/" element={<Navigate to="/dashboard" replace />} />
+        </Routes>
     );
 }
 
