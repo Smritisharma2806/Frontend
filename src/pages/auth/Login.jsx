@@ -2,6 +2,7 @@ import { useState } from "react";
 import { loginUser } from "../../api/authService";
 import "./Login.css";
 
+
 function Login() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -29,6 +30,7 @@ function Login() {
             );
         } finally {
             setLoading(false);
+            
         }
     };
 
