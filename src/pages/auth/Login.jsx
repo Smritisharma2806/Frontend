@@ -1,9 +1,13 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { loginUser } from "../../api/authService";
 import "./Login.css";
 
 
 function Login() {
+
+    const navigate = useNavigate();
+
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
@@ -21,8 +25,10 @@ function Login() {
                 password: password,
             });
 
-            console.log("Login successful:", result);
+           console.log("Login successful:", result);
 
+           navigate("/dashboard");
+ 
         } catch (error) {
             setError(
                 error.response?.data?.message ||

@@ -13,27 +13,26 @@ function Sidebar() {
 
     return (
         <div className="sidebar">
-            <h2>Enterprise Management</h2>
+
 
             <nav>
-    {menuItems.map((item) => {
-        const path = item === "Dashboard"
-            ? "/dashboard"
-            : `/${item.toLowerCase()}`;
+                {menuItems.map((item) => {
 
-        return (
-            <NavLink
-                key={item}
-                to={path}
-                className={({ isActive }) =>
-                    isActive ? "menu-link active" : "menu-link"
-                }
-            >
-                {item}
-            </NavLink>
-        );
-    })}
-</nav>
+                    const path = `/${item.toLowerCase()}`;
+
+                    return (
+                        <NavLink
+                            key={item}
+                            to={path}
+                            className={({ isActive }) =>
+                                isActive ? "menu-link active" : "menu-link"
+                            }
+                        >
+                            {item}
+                        </NavLink> //<NavLink to="/organizations"> Organizations</NavLink>
+                    );
+                })}
+            </nav>
         </div>
     );
 }
