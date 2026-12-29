@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { loginUser } from "../../api/authService";
 import { useAuth } from "../../context/AuthContext";
 import "./Login.css";
 import { Link } from "react-router-dom";
@@ -22,16 +21,14 @@ function Login() {
         setError("");
         setLoading(true);
 
-        try {
-            const result = await loginUser({
-                email: email,
-                password: password,
-            });
-            
-            login();
-            
-            navigate("/dashboard");
- 
+       try {
+              const result = await login({
+              email: email,
+              password: password,
+             });
+
+              navigate("/dashboard");
+
         } catch (error) {
             setError(
                 error.response?.data?.message ||

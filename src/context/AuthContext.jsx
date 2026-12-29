@@ -1,6 +1,6 @@
 
 import { createContext, useContext, useState } from "react";
-import { logoutUser, registerUser } from "../api/authService";
+import { loginUser , logoutUser, registerUser } from "../api/authService";
 
 // Create authentication context
 const AuthContext = createContext();
@@ -12,11 +12,14 @@ export function AuthProvider({ children }) {
         localStorage.getItem("token")
     );
 
-    // Update authentication after login
-    const login = () => {
-        const savedToken = localStorage.getItem("token");
-        setToken(savedToken);
-    };
+    // Handle user login
+   const login = async (credentials) => {
+    const response = await loginUser(credentials);
+
+    setToken(response.token);
+
+    return response;
+};
 
     // Handle user registration
     const register = async (userData) => {
